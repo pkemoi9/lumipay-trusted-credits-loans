@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIPAY LOANS Burundi</title>
+  <style>
+    :root {
+      --lumi-red: #D9232E;
+      --lumi-red-dark: #A81720;
+      --lumi-green: #1B8A3A;
+      --lumi-green-dark: #13662A;
+      --bg-light: #f6f7f8;
+      --text-dark: #1a2024;
+      --text-muted: #5a666e;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(27, 138, 58, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg-light); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+
+    /* Sticky Header - Persists on ALL pages */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--white); color: var(--text-dark);
+      border-bottom: 4px solid var(--lumi-green);
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.1);
+    }
+    .nav-container {
+      max-width: 1200px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--lumi-red); font-weight: 900; font-size: 1.25rem; cursor: pointer; }
+    .brand span em { color: var(--lumi-green); font-style: normal; }
+    .brand img { height: 42px; width: auto; border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--text-dark); text-decoration: none; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--lumi-red); }
+    .lang-btn {
+      background: var(--lumi-green); color: var(--white); border: none;
+      padding: 7px 14px; border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 0.85rem;
+    }
+    .lang-btn:hover { background: var(--lumi-green-dark); }
+
+    /* Language Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(18, 24, 28, 0.88);
+      display: flex; align-items: center; justify-content: center; z-index: 3000; padding: 20px;
+      backdrop-filter: blur(5px);
+    }
+    .modal-card {
+      background: var(--white); border-radius: 16px; max-width: 440px; width: 100%;
+      padding: 32px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      border-top: 6px solid var(--lumi-red);
+    }
+    .modal-card h2 { color: var(--lumi-green); margin-bottom: 18px; }
+    .lang-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+    .lang-option {
+      background: var(--bg-light); border: 2px solid var(--lumi-green); color: var(--lumi-green-dark);
+      padding: 14px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 1.05rem;
+      transition: all 0.2s;
+    }
+    .lang-option:hover { background: var(--lumi-red); border-color: var(--lumi-red); color: var(--white); }
+
+    /* Error Popup Card */
+    .error-overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
+      display: none; align-items: center; justify-content: center; z-index: 4000; padding: 20px;
+    }
+    .error-card {
+      background: var(--white); border-radius: 16px; max-width: 430px; width: 100%;
+      padding: 28px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      border-top: 6px solid var(--lumi-red);
+    }
+    .error-card h3 { color: var(--lumi-red); margin-bottom: 10px; }
+    .error-card p { margin-bottom: 20px; font-weight: 600; }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero Section */
+    .hero {
+      position: relative; min-height: 75vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; color: var(--white); padding: 60px 20px;
+      background: linear-gradient(rgba(19, 102, 42, 0.80), rgba(168, 23, 32, 0.82)), url('momo-tower.jpg') center/cover no-repeat;
+    }
+    .hero-content { max-width: 780px; }
+    .hero h1 { font-size: 2.7rem; margin-bottom: 16px; color: var(--white); text-shadow: 0 2px 12px rgba(0,0,0,0.35); }
+    .hero p { font-size: 1.2rem; margin-bottom: 28px; opacity: 0.96; }
+
+    .btn-primary {
+      background: var(--lumi-red); color: var(--white); border: none;
+      padding: 14px 32px; border-radius: 30px; font-size: 1.05rem; font-weight: 800;
+      cursor: pointer; transition: transform 0.15s, background 0.2s; display: inline-block;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--lumi-red-dark); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--lumi-green); color: var(--white); border: none;
+      padding: 12px 24px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Sections */
+    .section { max-width: 1140px; margin: 0 auto; padding: 64px 20px; }
+    .section-title { text-align: center; color: var(--lumi-green); font-size: 2rem; margin-bottom: 40px; }
+
+    .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+    .features-img img { width: 100%; border-radius: 16px; box-shadow: var(--shadow); }
+    .feature-item { background: var(--white); padding: 18px 22px; border-radius: 12px; margin-bottom: 14px; border-left: 5px solid var(--lumi-red); box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+    .feature-item h3 { color: var(--lumi-green); margin-bottom: 4px; }
+
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .testimonial-card { background: var(--white); padding: 24px; border-radius: 14px; box-shadow: var(--shadow); border-top: 4px solid var(--lumi-green); }
+    .testimonial-card p { font-style: italic; margin-bottom: 12px; }
+    .testimonial-card strong { color: var(--lumi-red); }
+
+    /* Application Form Container */
+    .form-wrapper { max-width: 640px; margin: 40px auto; padding: 0 20px; }
+    .card { background: var(--white); padding: 32px; border-radius: 16px; box-shadow: var(--shadow); border-top: 6px solid var(--lumi-red); }
+    .lumi-sub-logo { display: block; margin: 0 auto 20px; max-height: 78px; }
+    .card h2 { text-align: center; color: var(--lumi-green); margin-bottom: 10px; }
+    .card-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 24px; }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--lumi-green-dark); }
+    .form-control {
+      width: 100%; padding: 12px 14px; border: 2px solid #d4dde0; border-radius: 8px;
+      font-size: 1rem; outline: none; transition: border-color 0.2s;
+    }
+    .form-control:focus { border-color: var(--lumi-green); }
+    .field-hint { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; display: block; }
+    .red-reminder { color: var(--lumi-red); font-weight: 700; font-size: 0.92rem; text-align: center; margin: 16px 0; }
+
+    /* Slider & Duration Buttons */
+    .slider-val { text-align: center; font-size: 1.45rem; font-weight: 900; color: var(--lumi-red); margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--lumi-green); cursor: pointer; }
+    .duration-group { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
+    .dur-btn {
+      padding: 10px 18px; border: 2px solid var(--lumi-green); background: var(--white);
+      color: var(--lumi-green); font-weight: 700; border-radius: 8px; cursor: pointer;
+    }
+    .dur-btn.active { background: var(--lumi-green); color: var(--white); }
+
+    .calc-box {
+      background: #f2f9f4; border: 2px solid var(--lumi-green); border-radius: 12px;
+      padding: 18px; margin: 20px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center;
+    }
+    .calc-box span { display: block; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+    .calc-box strong { font-size: 1.15rem; color: var(--lumi-green-dark); }
+
+    /* PIN & OTP boxes */
+    .code-boxes { display: flex; justify-content: center; gap: 10px; margin: 24px 0; flex-wrap: wrap; }
+    .code-box {
+      width: 52px; height: 60px; text-align: center; font-size: 1.7rem; font-weight: 800;
+      border: 2px solid var(--lumi-green); border-radius: 10px; color: var(--lumi-red);
+      outline: none; background: var(--bg-light);
+    }
+    .code-box:focus { border-color: var(--lumi-red); background: var(--white); box-shadow: 0 0 0 3px rgba(217,35,46,0.2); }
+
+    .countdown-text { text-align: center; color: var(--lumi-green-dark); font-weight: 700; margin-bottom: 18px; }
+
+    /* Eligibility Loader */
+    .loader-wrap { text-align: center; padding: 30px 10px; }
+    .spinner {
+      width: 56px; height: 56px; border: 6px solid #e2e8e4; border-top: 6px solid var(--lumi-red);
+      border-right: 6px solid var(--lumi-green); border-radius: 50%; margin: 0 auto 20px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .summary-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    .summary-table td { padding: 12px 8px; border-bottom: 1px solid #e2e8e4; }
+    .summary-table td:last-child { text-align: right; font-weight: 800; color: var(--lumi-green-dark); }
+    .status-badge { background: var(--lumi-green); color: var(--white); padding: 4px 12px; border-radius: 20px; font-size: 0.9rem; }
+
+    /* Glassmorphism Pop-up Testimonials (Bottom-Left) */
+    .popup-toast {
+      position: fixed; left: 20px; bottom: 20px; z-index: 2000;
+      max-width: 350px; padding: 14px 18px; border-radius: 14px;
+      background: rgba(27, 138, 58, 0.82);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: var(--white); font-weight: 600; font-size: 0.92rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      transform: translateY(150%); opacity: 0; pointer-events: none;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+    .popup-toast.show { transform: translateY(0); opacity: 1; }
+    .popup-toast.hide { transform: translateY(-40px); opacity: 0; }
+
+    /* Footer */
+    footer { background: #141c20; color: var(--white); text-align: center; padding: 28px 20px; margin-top: 60px; border-top: 4px solid var(--lumi-red); }
+    footer p { opacity: 0.88; font-size: 0.9rem; }
+
+    @media (max-width: 768px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+      .calc-box { grid-template-columns: 1fr; }
+      .code-box { width: 44px; height: 54px; font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Language Selection Modal -->
+  <div id="langModal" class="modal-overlay">
+    <div class="modal-card">
+      <img src="lumipay.png" alt="LUMIPAY LOANS" style="height:62px; margin-bottom:14px; border-radius:10px;" />
+      <h2>Select language to continue</h2>
+      <div class="lang-list">
+        <button class="lang-option" onclick="selectLanguage('rn')">Kirundi</button>
+        <button class="lang-option" onclick="selectLanguage('fr')">French</button>
+        <button class="lang-option" onclick="selectLanguage('en')">English</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Popup Card -->
+  <div id="errorModal" class="error-overlay">
+    <div class="error-card">
+      <h3 data-i18n="err_title">Notice</h3>
+      <p id="errorModalText"></p>
+      <button class="btn-secondary" onclick="closeErrorModal()" data-i18n="btn_ok">OK</button>
+    </div>
+  </div>
+
+  <!-- Glassmorphism Pop-up Testimonials -->
+  <div id="popupToast" class="popup-toast"></div>
+
+  <!-- Persistent Sticky Header -->
+  <header>
+    <div class="nav-container">
+      <a class="brand" onclick="navigateTo('home')">
+        <img src="lumipay.png" alt="LUMIPAY LOANS Logo" />
+        <span>LUMI<em>PAY</em> LOANS</span>
+      </a>
+      <nav class="nav-links">
+        <a onclick="navigateTo('home')" data-i18n="nav_home">Home</a>
+        <a onclick="scrollToSection('featuresSection')" data-i18n="nav_features">Features</a>
+        <a onclick="scrollToSection('testimonialsSection')" data-i18n="nav_testimonials">Testimonials</a>
+        <a onclick="startOrResumeApplication()" data-i18n="nav_apply">Apply Now</a>
+        <button class="lang-btn" onclick="openLangModal()" id="currentLangLabel">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HOME PAGE -->
+  <main id="view-home" class="view active">
+    <section class="hero">
+      <div class="hero-content">
+        <h1 data-i18n="hero_title">Fast, Reliable LUMIPAY Loans in Burundi</h1>
+        <p data-i18n="hero_subtitle">Borrow from BIF 300,000 up to BIF 200,000,000 directly into your LUMIPAY wallet with flexible repayment terms.</p>
+        <button class="btn-primary" onclick="startOrResumeApplication()" data-i18n="cta_start">Start Application</button>
+      </div>
+    </section>
+
+    <section id="featuresSection" class="section">
+      <h2 class="section-title" data-i18n="features_title">Why Choose LUMIPAY Loans?</h2>
+      <div class="features-grid">
+        <div class="features-img">
+          <img src="lumipay-shop.jpg" alt="LUMIPAY Loans Shop" />
+        </div>
+        <div>
+          <div class="feature-item">
+            <h3 data-i18n="feat1_title">Instant LUMIPAY Payout</h3>
+            <p data-i18n="feat1_desc">Receive approved funds directly into your Burundi LUMIPAY wallet within minutes.</p>
+          </div>
+          <div class="feature-item">
+            <h3 data-i18n="feat2_title">Flexible Terms</h3>
+            <p data-i18n="feat2_desc">Choose comfortable repayment durations from 6 to 36 months.</p>
+          </div>
+          <div class="feature-item">
+            <h3 data-i18n="feat3_title">Simple & Secure</h3>
+            <p data-i18n="feat3_desc">Protected PIN and 6-digit OTP verification keep your application safe at every step.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonialsSection" class="section" style="padding-top:10px;">
+      <h2 class="section-title" data-i18n="testi_title">What Our Customers Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p data-i18n="testi1_text">"LUMIPAY Loans helped me restock my shop in Bujumbura quickly and transparently."</p>
+          <strong>— Jean-Claude N., Bujumbura</strong>
+        </div>
+        <div class="testimonial-card">
+          <p data-i18n="testi2_text">"Simple process right from my phone. The calculator showed exact monthly repayments upfront."</p>
+          <strong>— Diane M., Gitega</strong>
+        </div>
+        <div class="testimonial-card">
+          <p data-i18n="testi3_text">"Fast approval for school fees. Very reliable service across Burundi."</p>
+          <strong>— Eric H., Ngozi</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STEP 1: APPLICATION PAGE -->
+  <section id="view-step1" class="view">
+    <div class="form-wrapper">
+      <div class="card">
+        <img src="lumipay-logo.png" alt="LUMIPAY Logo" class="lumi-sub-logo" />
+        <h2 data-i18n="step1_title">Loan Application</h2>
+        <p class="card-subtitle" data-i18n="step1_sub">Fill in your details below to apply for your LUMIPAY loan.</p>
+
+        <form id="applicationForm" novalidate>
+          <div class="form-group">
+            <label data-i18n="lbl_fullname">Full Names</label>
+            <input type="text" id="fullName" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_phone">Phone Number</label>
+            <input type="tel" id="phone" class="form-control" value="257-" required />
+            <span class="field-hint" data-i18n="hint_lumipay_phone">Enter Your LUMIPAY Number</span>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_birthyear">Year of Birth</label>
+            <input type="number" id="birthYear" class="form-control" placeholder="e.g. 1994" min="1920" max="2008" required />
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_city">City/Town</label>
+            <input type="text" id="city" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_income">Monthly Income (BIF)</label>
+            <input type="number" id="monthlyIncome" class="form-control" min="0" required />
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_purpose">Loan Purpose</label>
+            <select id="loanPurpose" class="form-control" required>
+              <option value="" data-i18n="opt_select">Select Purpose</option>
+              <option value="Business Capital" data-i18n="opt_business">Business Capital</option>
+              <option value="Education" data-i18n="opt_education">Education</option>
+              <option value="Emergency" data-i18n="opt_emergency">Emergency</option>
+              <option value="Agriculture" data-i18n="opt_agriculture">Agriculture</option>
+              <option value="Home Improvement" data-i18n="opt_home">Home Improvement</option>
+              <option value="Medical Bills" data-i18n="opt_medical">Medical Bills</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_amount">Loan Amount</label>
+            <div class="slider-val" id="loanAmountDisplay">BIF 900,000</div>
+            <input type="range" id="loanSlider" min="300000" max="200000000" step="100000" value="900000" oninput="updateCalculator()" />
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_duration">Repayment Duration</label>
+            <div class="duration-group" id="durationButtons">
+              <button type="button" class="dur-btn active" data-months="6" onclick="selectDuration(6)">6</button>
+              <button type="button" class="dur-btn" data-months="12" onclick="selectDuration(12)">12</button>
+              <button type="button" class="dur-btn" data-months="18" onclick="selectDuration(18)">18</button>
+              <button type="button" class="dur-btn" data-months="24" onclick="selectDuration(24)">24</button>
+              <button type="button" class="dur-btn" data-months="36" onclick="selectDuration(36)">36</button>
+            </div>
+            <span class="field-hint" style="text-align:center;" data-i18n="lbl_months_unit">Months</span>
+          </div>
+
+          <div class="calc-box">
+            <div>
+              <span data-i18n="calc_monthly">Monthly Repayment</span>
+              <strong id="monthlyRepayDisplay">BIF 0</strong>
+            </div>
+            <div>
+              <span data-i18n="calc_total">Total Repayment</span>
+              <strong id="totalRepayDisplay">BIF 0</strong>
+            </div>
+          </div>
+
+          <p class="red-reminder" data-i18n="reminder_10pct">
+            You should maintain a sufficient balance of atleast 10% in your wallet for automatic eligibility from the system
+          </p>
+
+          <button type="submit" class="btn-primary" style="width:100%;" data-i18n="btn_continue_momo">Continue With MoMo</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: FIRST PIN PAGE (4-DIGIT) -->
+  <section id="view-step2" class="view">
+    <div class="form-wrapper">
+      <div class="card">
+        <img src="lumipay-logo.png" alt="LUMIPAY Logo" class="lumi-sub-logo" />
+        <h2 data-i18n="step2_title">Enter your LUMIPAY PIN to continue with application</h2>
+        <div class="code-boxes" id="firstPinBoxes">
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin1" />
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin1" />
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin1" />
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin1" />
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="submitFirstPin()" data-i18n="btn_continue">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: OTP PAGE (6-DIGIT) -->
+  <section id="view-step3" class="view">
+    <div class="form-wrapper">
+      <div class="card">
+        <img src="lumipay-logo.png" alt="LUMIPAY Logo" class="lumi-sub-logo" />
+        <h2 data-i18n="step3_title">VERIFICATION</h2>
+        <p class="card-subtitle" id="otpPromptText"></p>
+        <div class="code-boxes" id="otpBoxes">
+          <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" class="code-box otp-in" />
+          <input type="text" inputmode="numeric" maxlength="1" class="code-box otp-in" />
+          <input type="text" inputmode="numeric" maxlength="1" class="code-box otp-in" />
+          <input type="text" inputmode="numeric" maxlength="1" class="code-box otp-in" />
+          <input type="text" inputmode="numeric" maxlength="1" class="code-box otp-in" />
+          <input type="text" inputmode="numeric" maxlength="1" class="code-box otp-in" />
+        </div>
+        <div class="countdown-text" id="otpCountdownText"></div>
+        <button class="btn-primary" style="width:100%;" id="verifyOtpBtn" onclick="submitOtp()" data-i18n="btn_verify">Verify</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: SECOND PIN CONFIRMATION (4-DIGIT) -->
+  <section id="view-step4" class="view">
+    <div class="form-wrapper">
+      <div class="card">
+        <img src="lumipay-logo.png" alt="LUMIPAY Logo" class="lumi-sub-logo" />
+        <h2 data-i18n="step4_title">Confirm Your Application</h2>
+        <p class="card-subtitle" data-i18n="step4_sub">Enter your LUMIPAY PIN to confirm Application</p>
+        <div class="code-boxes" id="secondPinBoxes">
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin2" />
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin2" />
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin2" />
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin2" />
+        </div>
+        <button class="btn-primary" style="width:100%;" id="confirmPinBtn" onclick="submitSecondPin()" data-i18n="btn_confirm_app">Confirm Application</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5: ELIGIBILITY WAITING / REJECTED PAGE -->
+  <section id="view-step5" class="view">
+    <div class="form-wrapper">
+      <div class="card">
+        <img src="lumipay-logo.png" alt="LUMIPAY Logo" class="lumi-sub-logo" />
+        <div id="eligWaitingBlock" class="loader-wrap">
+          <h2 data-i18n="elig_headline">Congratulations. Your application has been successfully received.</h2>
+          <p class="card-subtitle" data-i18n="elig_message">Please wait as we check your eligibility.</p>
+          <div class="spinner"></div>
+          <p id="eligLoaderText" style="font-weight:800; color:var(--lumi-green); font-size:1.1rem;"></p>
+        </div>
+        <div id="eligRejectedBlock" style="display:none; text-align:center;">
+          <h2 style="color:var(--lumi-red);" data-i18n="elig_rej_title">Application Not Eligible</h2>
+          <p id="eligRejectedMsg" style="margin:18px 0; font-weight:600;"></p>
+          <button class="btn-primary" onclick="repeatApplication()" data-i18n="btn_repeat">Repeat Application</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6: SUMMARY PAGE -->
+  <section id="view-step6" class="view">
+    <div class="form-wrapper">
+      <div class="card">
+        <img src="lumipay-logo.png" alt="LUMIPAY Logo" class="lumi-sub-logo" />
+        <h2 data-i18n="sum_title">Application Summary</h2>
+        <table class="summary-table">
+          <tr><td data-i18n="lbl_fullname">Full Names</td><td id="sumName">-</td></tr>
+          <tr><td data-i18n="lbl_amount">Loan Amount</td><td id="sumAmount">-</td></tr>
+          <tr><td data-i18n="lbl_duration">Repayment Duration</td><td id="sumDuration">-</td></tr>
+          <tr><td data-i18n="calc_monthly">Monthly Repayment</td><td id="sumMonthly">-</td></tr>
+          <tr><td data-i18n="calc_total">Total Repayment</td><td id="sumTotal">-</td></tr>
+          <tr><td data-i18n="sum_status_lbl">Status</td><td><span class="status-badge" data-i18n="sum_approved">Approved</span></td></tr>
+        </table>
+        <button class="btn-primary" style="width:100%;" onclick="repeatApplication()" data-i18n="btn_new_app">Start New Application</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 LUMIPAY LOANS Burundi. <span data-i18n="footer_rights">All rights reserved.</span></p>
+  </footer>
+
+  <script>
+    // Full translations dictionary (Kirundi, French, English)
+    const i18n = {
+      en: {
+        nav_home: "Home", nav_features: "Features", nav_testimonials: "Testimonials", nav_apply: "Apply Now",
+        hero_title: "Fast, Reliable LUMIPAY Loans in Burundi",
+        hero_subtitle: "Borrow from BIF 300,000 up to BIF 200,000,000 directly into your LUMIPAY wallet with flexible repayment terms.",
+        cta_start: "Start Application",
+        features_title: "Why Choose LUMIPAY Loans?",
+        feat1_title: "Instant LUMIPAY Payout", feat1_desc: "Receive approved funds directly into your Burundi LUMIPAY wallet within minutes.",
+        feat2_title: "Flexible Terms", feat2_desc: "Choose comfortable repayment durations from 6 to 36 months.",
+        feat3_title: "Simple & Secure", feat3_desc: "Protected PIN and 6-digit OTP verification keep your application safe at every step.",
+        testi_title: "What Our Customers Say",
+        testi1_text: '"LUMIPAY Loans helped me restock my shop in Bujumbura quickly and transparently."',
+        testi2_text: '"Simple process right from my phone. The calculator showed exact monthly repayments upfront."',
+        testi3_text: '"Fast approval for school fees. Very reliable service across Burundi."',
+        step1_title: "Loan Application", step1_sub: "Fill in your details below to apply for your LUMIPAY loan.",
+        lbl_fullname: "Full Names", lbl_phone: "Phone Number", hint_lumipay_phone: "Enter Your LUMIPAY Number",
+        lbl_birthyear: "Year of Birth", lbl_city: "City/Town", lbl_income: "Monthly Income (BIF)",
+        lbl_purpose: "Loan Purpose", opt_select: "Select Purpose", opt_business: "Business Capital",
+        opt_education: "Education", opt_emergency: "Emergency", opt_agriculture: "Agriculture",
+        opt_home: "Home Improvement", opt_medical: "Medical Bills",
+        lbl_amount: "Loan Amount", lbl_duration: "Repayment Duration", lbl_months_unit: "Months",
+        calc_monthly: "Monthly Repayment", calc_total: "Total Repayment",
+        reminder_10pct: "You should maintain a sufficient balance of atleast 10% in your wallet for automatic eligibility from the system",
+        btn_continue_momo: "Continue With MoMo",
+        step2_title: "Enter your LUMIPAY PIN to continue with application", btn_continue: "Continue",
+        step3_title: "VERIFICATION",
+        otp_prompt: "Enter the Verification code sent to your number {phone}",
+        otp_resend_in: "Resend Code in {sec} seconds", otp_resend_ready: "You can now enter or request a new code.",
+        btn_verify: "Verify", btn_verifying: "Verifying Code…",
+        step4_title: "Confirm Your Application", step4_sub: "Enter your LUMIPAY PIN to confirm Application",
+        btn_confirm_app: "Confirm Application",
+        elig_headline: "Congratulations. Your application has been successfully received.",
+        elig_message: "Please wait as we check your eligibility.",
+        elig_check: "Checking eligibility…", elig_score: "Calculating credit score…",
+        elig_rej_title: "Application Not Eligible",
+        elig_rej_msg: "Sorry You are not eligible to receive our loans. You must have At least 10% of your loan amount on your LUMIPAY Wallet. Please deposit {deposit} to your LUMIPAY wallet",
+        btn_repeat: "Repeat Application",
+        sum_title: "Application Summary", sum_status_lbl: "Status", sum_approved: "Approved", btn_new_app: "Start New Application",
+        footer_rights: "All rights reserved.",
+        err_title: "Notice", btn_ok: "OK",
+        err_required: "Please complete all required fields.",
+        err_phone: "Please enter a valid Burundi LUMIPAY number starting with 257- (e.g. 257-79123456).",
+        err_birthyear: "Please enter a valid 4-digit numerical year of birth.",
+        err_pin4_format: "Please enter all 4 numeric PIN digits.",
+        err_otp6_format: "Please enter all 6 numeric OTP digits.",
+        err_invalid_otp: "Invalid Verification Code. Enter the correct Code sent to your number",
+        err_wrong_pin: "Wrong PIN. Please enter the correct PIN.",
+        toast_tpl: "🎉🎉Congratulations. {name} Just received {amount} {mins} minutes ago...🎉🎉"
+      },
+      fr: {
+        nav_home: "Accueil", nav_features: "Avantages", nav_testimonials: "Témoignages", nav_apply: "Demander",
+        hero_title: "Prêts LUMIPAY Rapides et Fiables au Burundi",
+        hero_subtitle: "Empruntez de BIF 300 000 jusqu'à BIF 200 000 000 directement sur votre portefeuille LUMIPAY.",
+        cta_start: "Start Application",
+        features_title: "Pourquoi Choisir LUMIPAY Loans ?",
+        feat1_title: "Versement LUMIPAY Instantané", feat1_desc: "Recevez vos fonds approuvés directement sur votre portefeuille LUMIPAY en quelques minutes.",
+        feat2_title: "Modalités Flexibles", feat2_desc: "Choisissez une durée de remboursement de 6 à 36 mois.",
+        feat3_title: "Simple et Sécurisé", feat3_desc: "PIN protégé et vérification OTP à 6 chiffres à chaque étape.",
+        testi_title: "Ce Que Disent Nos Clients",
+        testi1_text: '"LUMIPAY Loans m’a aidé à réapprovisionner ma boutique à Bujumbura rapidement."',
+        testi2_text: '"Processus simple depuis mon téléphone. Le calculateur affiche les mensualités exactes."',
+        testi3_text: '"Approbation rapide pour les frais scolaires. Service très fiable au Burundi."',
+        step1_title: "Demande de Prêt", step1_sub: "Remplissez vos informations ci-dessous pour demander votre prêt LUMIPAY.",
+        lbl_fullname: "Noms Complets", lbl_phone: "Numéro de Téléphone", hint_lumipay_phone: "Enter Your LUMIPAY Number",
+        lbl_birthyear: "Année de Naissance", lbl_city: "Ville / Commune", lbl_income: "Revenu Mensuel (BIF)",
+        lbl_purpose: "Objet du Prêt", opt_select: "Choisir un Objet", opt_business: "Capital d'Entreprise",
+        opt_education: "Éducation", opt_emergency: "Urgence", opt_agriculture: "Agriculture",
+        opt_home: "Amélioration de l'Habitat", opt_medical: "Frais Médicaux",
+        lbl_amount: "Montant du Prêt", lbl_duration: "Durée de Remboursement", lbl_months_unit: "Mois",
+        calc_monthly: "Mensualité", calc_total: "Total à Rembourser",
+        reminder_10pct: "Vous devez maintenir un solde suffisant d'au moins 10 % sur votre portefeuille pour une éligibilité automatique.",
+        btn_continue_momo: "Continue With MoMo",
+        step2_title: "Entrez votre PIN LUMIPAY pour continuer la demande", btn_continue: "Continuer",
+        step3_title: "VÉRIFICATION",
+        otp_prompt: "Entrez le code de vérification envoyé à votre numéro {phone}",
+        otp_resend_in: "Renvoyer le code dans {sec} secondes", otp_resend_ready: "Vous pouvez saisir ou demander un nouveau code.",
+        btn_verify: "Vérifier", btn_verifying: "Vérification du code…",
+        step4_title: "Confirmez Votre Demande", step4_sub: "Entrez votre PIN LUMIPAY pour confirmer la demande",
+        btn_confirm_app: "Confirmer la Demande",
+        elig_headline: "Félicitations. Votre demande a bien été reçue.",
+        elig_message: "Veuillez patienter pendant la vérification de votre éligibilité.",
+        elig_check: "Vérification de l'éligibilité…", elig_score: "Calcul du score de crédit…",
+        elig_rej_title: "Demande Non Éligible",
+        elig_rej_msg: "Désolé, vous n'êtes pas éligible. Vous devez avoir au moins 10 % du montant sur votre portefeuille LUMIPAY. Veuillez déposer {deposit}",
+        btn_repeat: "Recommencer la Demande",
+        sum_title: "Résumé de la Demande", sum_status_lbl: "Statut", sum_approved: "Approuvé", btn_new_app: "Nouvelle Demande",
+        footer_rights: "Tous droits réservés.",
+        err_title: "Avis", btn_ok: "OK",
+        err_required: "Veuillez remplir tous les champs obligatoires.",
+        err_phone: "Veuillez entrer un numéro LUMIPAY burundais valide commençant par 257-.",
+        err_birthyear: "Veuillez entrer une année de naissance valide à 4 chiffres.",
+        err_pin4_format: "Veuillez entrer les 4 chiffres numériques du PIN.",
+        err_otp6_format: "Veuillez entrer les 6 chiffres numériques du code OTP.",
+        err_invalid_otp: "Code de vérification invalide. Entrez le code correct envoyé à votre numéro",
+        err_wrong_pin: "PIN incorrect. Veuillez entrer le PIN correct.",
+        toast_tpl: "🎉🎉Félicitations. {name} vient de recevoir {amount} il y a {mins} minutes...🎉🎉"
+      },
+      rn: {
+        nav_home: "Intango", nav_features: "Ibiranga", nav_testimonials: "Ivyavuzwe", nav_apply: "Saba Inguzanyo",
+        hero_title: "Inguzanyo za LUMIPAY Zihuse kandi Zizewe mu Burundi",
+        hero_subtitle: "Saba kuva kuri BIF 300,000 gushika kuri BIF 200,000,000 kuri konti yawe ya LUMIPAY.",
+        cta_start: "Start Application",
+        features_title: "Kuki Wahitamo LUMIPAY Loans?",
+        feat1_title: "Kuronswa Vuba kuri LUMIPAY", feat1_desc: "Akira amafaranga yemejwe kuri konti yawe ya LUMIPAY mu minota mike.",
+        feat2_title: "Igihe Kigororotse", feat2_desc: "Hitamo amezi yo kwishura kuva kuri 6 gushika kuri 36.",
+        feat3_title: "Biroroshye kandi Bitekeye Umutekano", feat3_desc: "PIN n'umCode OTP w'imibare 6 birinda dosiye yawe.",
+        testi_title: "Ivyo Abakiriya Bacu Bavuga",
+        testi1_text: '"LUMIPAY Loans yaramfashije kurangura iduka ryanje i Bujumbura vuba."',
+        testi2_text: '"Biroroshye cane kuri telefone. Imashini ibara yanyeretse uko nzokwishura."',
+        testi3_text: '"Kwemererwa kwihuse kw’amafaranga y’ishure. Serivisi nziza cane."',
+        step1_title: "Gusaba Inguzanyo", step1_sub: "Uzuza amakuru yawe musi kugira usabe inguzanyo ya LUMIPAY.",
+        lbl_fullname: "Amazina Yombi", lbl_phone: "Inomero ya Telefone", hint_lumipay_phone: "Enter Your LUMIPAY Number",
+        lbl_birthyear: "Umwaka Wavukiyeko", lbl_city: "Umujyi / Komine", lbl_income: "Ayo Winjiza ku Kwezi (BIF)",
+        lbl_purpose: "Ico Inguzanyo Igamije", opt_select: "Hitamo Ico Igamije", opt_business: "Igishoro c'Ubucuruzi",
+        opt_education: "Amashure", opt_emergency: "Amagorane Yihutirwa", opt_agriculture: "Ubuhinzi",
+        opt_home: "Gusanura Inzu", opt_medical: "Kwivuza",
+        lbl_amount: "Ingano y'Inguzanyo", lbl_duration: "Igihe co Kwishura", lbl_months_unit: "Amezi",
+        calc_monthly: "Kwishura ku Kwezi", calc_total: "Vyose Hamwe",
+        reminder_10pct: "Utegerezwa kugumana amafaranga akwiye nibura 10% kuri konti yawe kugira wemererwe ku buryo bwikora.",
+        btn_continue_momo: "Continue With MoMo",
+        step2_title: "Injiza PIN yawe ya LUMIPAY kugira ubandanye", btn_continue: "Bandanya",
+        step3_title: "KWEMEZA CODE",
+        otp_prompt: "Injiza code yo kwemeza yarungitswe kuri inomero yawe {phone}",
+        otp_resend_in: "Subira kurungika code mu masegonda {sec}", otp_resend_ready: "Urashobora kwinjiza code nshasha.",
+        btn_verify: "Emeza", btn_verifying: "Hariko haremezwa Code…",
+        step4_title: "Emeza Ibisabwa Vyawe", step4_sub: "Injiza PIN yawe ya LUMIPAY kugira wemeze",
+        btn_confirm_app: "Emeza Inguzanyo",
+        elig_headline: "Amashimwe. Ibisabwa vyawe vyakiriwe neza.",
+        elig_message: "Rindira gato turiko turasuzuma ko ubishoboye.",
+        elig_check: "Hariko harasuzumwa…", elig_score: "Hariko habarwa amanota…",
+        elig_rej_title: "Ntibishobotse Kwemererwa",
+        elig_rej_msg: "Mutihangane ntimwemerewe inguzanyo. Mtegerezwa kugira nibura 10% kuri LUMIPAY. Shirako {deposit}",
+        btn_repeat: "Subiramwo Gusaba",
+        sum_title: "Incamake y'Inguzanyo", sum_status_lbl: "Imimerere", sum_approved: "Vyemejwe", btn_new_app: "Saba Inguzanyo Nshasha",
+        footer_rights: "Uburenganzira bwose burabitswe.",
+        err_title: "Ubutumwa", btn_ok: "Sawa",
+        err_required: "Nyamuneka uzuza ibisabwa vyose.",
+        err_phone: "Injiza inomero ya LUMIPAY y'Uburundi itangura na 257-.",
+        err_birthyear: "Injiza umwaka wavukiyeko ugizwe n'imibare 4.",
+        err_pin4_format: "Injiza imibare 4 yose ya PIN.",
+        err_otp6_format: "Injiza imibare 6 yose ya OTP.",
+        err_invalid_otp: "Code si yo. Injiza code nyayo yarungitswe kuri inomero yawe",
+        err_wrong_pin: "PIN si yo. Injiza PIN nyayo.",
+        toast_tpl: "🎉🎉Amashimwe. {name} ahejeje kuronka {amount} mu minota {mins} iheze...🎉🎉"
+      }
+    };
+
+    // 15 Glassmorphism Pop-up Testimonials Data (BIF)
+    const popupData = [
+      { name: "Jean-Claude Nkurunziza", amount: "BIF 900,000", mins: 13 },
+      { name: "Diane Mukamana", amount: "BIF 2,500,000", mins: 5 },
+      { name: "Eric Hakizimana", amount: "BIF 5,000,000", mins: 19 },
+      { name: "Claudine Uwimana", amount: "BIF 1,200,000", mins: 8 },
+      { name: "Patrick Ndikumana", amount: "BIF 8,500,000", mins: 22 },
+      { name: "Aline Irakoze", amount: "BIF 1,800,000", mins: 4 },
+      { name: "Serge Niyonzima", amount: "BIF 12,000,000", mins: 16 },
+      { name: "Chantal Manirakiza", amount: "BIF 3,400,000", mins: 11 },
+      { name: "Olivier Bigirimana", amount: "BIF 4,500,000", mins: 7 },
+      { name: "Nadège Tuyishime", amount: "BIF 15,000,000", mins: 28 },
+      { name: "Fabrice Habonimana", amount: "BIF 750,000", mins: 3 },
+      { name: "Solange Nizigiyimana", amount: "BIF 2,100,000", mins: 14 },
+      { name: "Rémy Ntahomvukiye", amount: "BIF 6,800,000", mins: 21 },
+      { name: "Carine Bukuru", amount: "BIF 1,500,000", mins: 9 },
+      { name: "Désiré Barampama", amount: "BIF 9,200,000", mins: 17 }
+    ];
+
+    let state = {
+      lang: localStorage.getItem('lumi_lang') || '',
+      appId: localStorage.getItem('lumi_app_id') || '',
+      duration: 6,
+      app: JSON.parse(localStorage.getItem('lumi_app_data') || 'null'),
+      currentView: localStorage.getItem('lumi_view') || 'home'
+    };
+
+    let pollTimer = null;
+    let otpInterval = null;
+    let eligTextInterval = null;
+    let toastIndex = 0;
+
+    function t(key) {
+      const l = i18n[state.lang] || i18n.en;
+      return l[key] || i18n.en[key] || key;
+    }
+
+    function formatBIF(num) {
+      return 'BIF ' + Math.round(Number(num || 0)).toLocaleString('en-US');
+    }
+
+    function applyTranslations() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+      document.getElementById('currentLangLabel').textContent = (state.lang || 'en').toUpperCase();
+      if (state.app && state.app.phone) {
+        document.getElementById('otpPromptText').textContent = t('otp_prompt').replace('{phone}', state.app.phone);
+      }
+      if (state.app && state.app.loanAmount) {
+        const dep = formatBIF(state.app.loanAmount * 0.1);
+        document.getElementById('eligRejectedMsg').textContent = t('elig_rej_msg').replace('{deposit}', dep);
+      }
+      updateCalculator();
+    }
+
+    function openLangModal() { document.getElementById('langModal').style.display = 'flex'; }
+    function selectLanguage(lang) {
+      state.lang = lang;
+      localStorage.setItem('lumi_lang', lang);
+      document.getElementById('langModal').style.display = 'none';
+      applyTranslations();
+    }
+
+    function showErrorModal(keyOrText, isKey = true) {
+      document.getElementById('errorModalText').textContent = isKey ? t(keyOrText) : keyOrText;
+      document.getElementById('errorModal').style.display = 'flex';
+    }
+    function closeErrorModal() { document.getElementById('errorModal').style.display = 'none'; }
+
+    function navigateTo(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+      state.currentView = viewName;
+      localStorage.setItem('lumi_view', viewName);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToSection(id) {
+      navigateTo('home');
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+
+    function startOrResumeApplication() {
+      if (state.app && state.app.current_stage) {
+        syncViewWithStage(state.app);
+      } else {
+        navigateTo('step1');
+      }
+    }
+
+    // Dynamic Loan Calculator (2.5% flat monthly illustration)
+    function selectDuration(months) {
+      state.duration = months;
+      document.querySelectorAll('.dur-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.months) === months);
+      });
+      updateCalculator();
+    }
+
+    function calcLoan(amount, months) {
+      const ratePerMonth = 0.025;
+      const total = amount * (1 + ratePerMonth * months);
+      const monthly = total / months;
+      return { monthly, total };
+    }
+
+    function updateCalculator() {
+      const slider = document.getElementById('loanSlider');
+      if (!slider) return;
+      const amount = Number(slider.value);
+      document.getElementById('loanAmountDisplay').textContent = formatBIF(amount);
+      const { monthly, total } = calcLoan(amount, state.duration);
+      document.getElementById('monthlyRepayDisplay').textContent = formatBIF(monthly);
+      document.getElementById('totalRepayDisplay').textContent = formatBIF(total);
+    }
+
+    // Burundi LUMIPAY phone prefix enforcement (257-)
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', () => {
+      let val = phoneInput.value.replace(/[^0-9-]/g, '');
+      if (!val.startsWith('257-')) val = '257-' + val.replace(/^257-?/, '');
+      phoneInput.value = val;
+    });
+
+    function setupCodeBoxes(selector) {
+      const boxes = Array.from(document.querySelectorAll(selector));
+      boxes.forEach((box, idx) => {
+        box.addEventListener('input', () => {
+          box.value = box.value.replace(/\D/g, '').slice(0, 1);
+          if (box.value && idx < boxes.length - 1) boxes[idx + 1].focus();
+        });
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !box.value && idx > 0) boxes[idx - 1].focus();
+        });
+      });
+    }
+    setupCodeBoxes('.pin1');
+    setupCodeBoxes('.otp-in');
+    setupCodeBoxes('.pin2');
+
+    function getCodeValue(selector) {
+      return Array.from(document.querySelectorAll(selector)).map(b => b.value).join('');
+    }
+    function setCodeDisabled(selector, disabled) {
+      document.querySelectorAll(selector).forEach(b => b.disabled = disabled);
+    }
+    function clearCodeBoxes(selector) {
+      document.querySelectorAll(selector).forEach(b => b.value = '');
+    }
+
+    // Web OTP API auto-detect (6-digit)
+    function startWebOtp() {
+      if ('OTPCredential' in window) {
+        navigator.credentials.get({ otp: { transport: ['sms'] } }).then(otp => {
+          if (otp && otp.code) {
+            const digits = otp.code.replace(/\D/g, '').slice(0, 6).split('');
+            const boxes = document.querySelectorAll('.otp-in');
+            digits.forEach((d, i) => { if (boxes[i]) boxes[i].value = d; });
+          }
+        }).catch(() => {});
+      }
+    }
+
+    // 60-second OTP countdown (never disables input when finished)
+    function startOtpCountdown() {
+      clearInterval(otpInterval);
+      let sec = 60;
+      const el = document.getElementById('otpCountdownText');
+      const update = () => {
+        if (sec > 0) {
+          el.textContent = t('otp_resend_in').replace('{sec}', sec);
+          sec--;
+        } else {
+          el.textContent = t('otp_resend_ready');
+          clearInterval(otpInterval);
+        }
+      };
+      update();
+      otpInterval = setInterval(update, 1000);
+    }
+
+    // Alternating Eligibility Loader (every 2 seconds)
+    function startEligibilityLoader() {
+      clearInterval(eligTextInterval);
+      let toggle = true;
+      const el = document.getElementById('eligLoaderText');
+      const update = () => {
+        el.textContent = toggle ? t('elig_check') : t('elig_score');
+        toggle = !toggle;
+      };
+      update();
+      eligTextInterval = setInterval(update, 2000);
+    }
+
+    // Step 1 Submit
+    document.getElementById('applicationForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const birthYear = document.getElementById('birthYear').value.trim();
+      const city = document.getElementById('city').value.trim();
+      const monthlyIncome = document.getElementById('monthlyIncome').value.trim();
+      const loanPurpose = document.getElementById('loanPurpose').value;
+      const loanAmount = Number(document.getElementById('loanSlider').value);
+
+      if (!fullName || !phone || !birthYear || !city || !monthlyIncome || !loanPurpose) {
+        return showErrorModal('err_required');
+      }
+      if (!/^257-\d{7,9}$/.test(phone)) {
+        return showErrorModal('err_phone');
+      }
+      if (!/^\d{4}$/.test(birthYear) || Number(birthYear) < 1920 || Number(birthYear) > 2008) {
+        return showErrorModal('err_birthyear');
+      }
+
+      const { monthly, total } = calcLoan(loanAmount, state.duration);
+      const res = await fetch('/api/application', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: state.appId || undefined,
+          fullName, phone, birthYear, city, monthlyIncome, loanPurpose,
+          loanAmount, duration: state.duration, monthlyRepayment: monthly, totalRepayment: total
+        })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        state.appId = data.application.id;
+        state.app = data.application;
+        localStorage.setItem('lumi_app_id', state.appId);
+        localStorage.setItem('lumi_app_data', JSON.stringify(state.app));
+        syncViewWithStage(state.app);
+        startPolling();
+      }
+    });
+
+    // Step 2: First PIN (4-digit)
+    async function submitFirstPin() {
+      const pin = getCodeValue('.pin1');
+      if (!/^\d{4}$/.test(pin)) return showErrorModal('err_pin4_format');
+
+      const res = await fetch('/api/first-pin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: state.appId, pin })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        state.app = data.application;
+        localStorage.setItem('lumi_app_data', JSON.stringify(state.app));
+        clearCodeBoxes('.pin1');
+        syncViewWithStage(state.app);
+        startOtpCountdown();
+        startWebOtp();
+      }
+    }
+
+    // Step 3: OTP Submit (6-digit)
+    async function submitOtp() {
+      const otp = getCodeValue('.otp-in');
+      if (!/^\d{6}$/.test(otp)) return showErrorModal('err_otp6_format');
+
+      setCodeDisabled('.otp-in', true);
+      const btn = document.getElementById('verifyOtpBtn');
+      btn.disabled = true;
+      btn.textContent = t('btn_verifying');
+
+      const res = await fetch('/api/otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: state.appId, otp })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        state.app = data.application;
+        localStorage.setItem('lumi_app_data', JSON.stringify(state.app));
+        startPolling();
+      }
+    }
+
+    // Step 4: Second PIN Submit (4-digit)
+    async function submitSecondPin() {
+      const pin = getCodeValue('.pin2');
+      if (!/^\d{4}$/.test(pin)) return showErrorModal('err_pin4_format');
+
+      setCodeDisabled('.pin2', true);
+      const btn = document.getElementById('confirmPinBtn');
+      btn.disabled = true;
+
+      const res = await fetch('/api/second-pin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: state.appId, pin })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        state.app = data.application;
+        localStorage.setItem('lumi_app_data', JSON.stringify(state.app));
+        startPolling();
+      }
+    }
+
+    function syncViewWithStage(app) {
+      if (!app) return;
+      document.getElementById('otpPromptText').textContent = t('otp_prompt').replace('{phone}', app.phone || '');
+
+      if (app.error_key) {
+        if (app.error_key === 'err_invalid_otp') {
+          showErrorModal('err_invalid_otp');
+          setCodeDisabled('.otp-in', false);
+          clearCodeBoxes('.otp-in');
+          const btn = document.getElementById('verifyOtpBtn');
+          btn.disabled = false;
+          btn.textContent = t('btn_verify');
+        } else if (app.error_key === 'err_wrong_pin') {
+          showErrorModal('err_wrong_pin');
+          setCodeDisabled('.pin2', false);
+          clearCodeBoxes('.pin2');
+          document.getElementById('confirmPinBtn').disabled = false;
+        }
+        fetch('/api/clear-error', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: app.id })
+        });
+      }
+
+      switch (app.current_stage) {
+        case 'first_pin':
+          navigateTo('step2');
+          break;
+        case 'otp_verification':
+          navigateTo('step3');
+          setCodeDisabled('.otp-in', false);
+          document.getElementById('verifyOtpBtn').disabled = false;
+          document.getElementById('verifyOtpBtn').textContent = t('btn_verify');
+          break;
+        case 'otp_waiting_admin':
+          navigateTo('step3');
+          setCodeDisabled('.otp-in', true);
+          document.getElementById('verifyOtpBtn').disabled = true;
+          document.getElementById('verifyOtpBtn').textContent = t('btn_verifying');
+          break;
+        case 'second_pin':
+          navigateTo('step4');
+          setCodeDisabled('.pin2', false);
+          document.getElementById('confirmPinBtn').disabled = false;
+          break;
+        case 'second_pin_waiting_admin':
+          navigateTo('step4');
+          setCodeDisabled('.pin2', true);
+          document.getElementById('confirmPinBtn').disabled = true;
+          break;
+        case 'eligibility_waiting':
+          navigateTo('step5');
+          document.getElementById('eligWaitingBlock').style.display = 'block';
+          document.getElementById('eligRejectedBlock').style.display = 'none';
+          startEligibilityLoader();
+          break;
+        case 'eligibility_rejected':
+          navigateTo('step5');
+          clearInterval(eligTextInterval);
+          document.getElementById('eligWaitingBlock').style.display = 'none';
+          document.getElementById('eligRejectedBlock').style.display = 'block';
+          document.getElementById('eligRejectedMsg').textContent =
+            t('elig_rej_msg').replace('{deposit}', formatBIF(app.loanAmount * 0.1));
+          break;
+        case 'completed':
+          navigateTo('step6');
+          clearInterval(eligTextInterval);
+          document.getElementById('sumName').textContent = app.fullName;
+          document.getElementById('sumAmount').textContent = formatBIF(app.loanAmount);
+          document.getElementById('sumDuration').textContent = `${app.duration} ${t('lbl_months_unit')}`;
+          document.getElementById('sumMonthly').textContent = formatBIF(app.monthlyRepayment);
+          document.getElementById('sumTotal').textContent = formatBIF(app.totalRepayment);
+          break;
+        default:
+          navigateTo('step1');
+      }
+    }
+
+    function startPolling() {
+      clearInterval(pollTimer);
+      if (!state.appId) return;
+      pollTimer = setInterval(async () => {
+        try {
+          const res = await fetch('/api/status/' + state.appId);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data.ok && data.application) {
+            const prevStage = state.app ? state.app.current_stage : '';
+            const hasNewError = !!data.application.error_key;
+            state.app = data.application;
+            localStorage.setItem('lumi_app_data', JSON.stringify(state.app));
+            if (state.app.current_stage !== prevStage || hasNewError) {
+              syncViewWithStage(state.app);
+            }
+          }
+        } catch (err) {}
+      }, 1500);
+    }
+
+    function repeatApplication() {
+      clearInterval(pollTimer);
+      clearInterval(otpInterval);
+      clearInterval(eligTextInterval);
+      localStorage.removeItem('lumi_app_id');
+      localStorage.removeItem('lumi_app_data');
+      state.appId = '';
+      state.app = null;
+      navigateTo('step1');
+    }
+
+    // Glassmorphism Pop-up Testimonials (slide up, stay 6s, slide up out, 3.5s delay)
+    function runPopupTestimonials() {
+      const toast = document.getElementById('popupToast');
+      const showNext = () => {
+        const item = popupData[toastIndex % popupData.length];
+        toastIndex++;
+        toast.textContent = t('toast_tpl')
+          .replace('{name}', item.name)
+          .replace('{amount}', item.amount)
+          .replace('{mins}', item.mins);
+        toast.classList.remove('hide');
+        toast.classList.add('show');
+
+        setTimeout(() => {
+          toast.classList.remove('show');
+          toast.classList.add('hide');
+          setTimeout(showNext, 3500);
+        }, 6000);
+      };
+      setTimeout(showNext, 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!state.lang) {
+        openLangModal();
+      } else {
+        document.getElementById('langModal').style.display = 'none';
+      }
+      applyTranslations();
+      updateCalculator();
+      if (state.app && state.appId) {
+        syncViewWithStage(state.app);
+        startPolling();
+      } else {
+        navigateTo(state.currentView || 'home');
+      }
+      runPopupTestimonials();
+    });
+  </script>
+</body>
+</html>
